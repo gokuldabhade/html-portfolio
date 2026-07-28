@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute of Management & Research, Jamner</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<style>
+/* ================= GLOBAL ================= */
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f4f8ff;
+  overflow-x:hidden;
+}
+section{position:relative}
+
+/* GLASS */
+.glass{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  border-radius:16px;
+}
+
+/* FLOATING LIGHT */
+@keyframes floatGlow{
+  0%{transform:translate(0,0)}
+  50%{transform:translate(35px,-25px)}
+  100%{transform:translate(0,0)}
+}
+
+/* ================= HEADER ================= */
+.top-bar{
+  background:linear-gradient(135deg,#0072ff,#00c6ff);
+  color:#fff;
+  font-size:14px;
+}
+.navbar{
+  background:rgba(255,255,255,.9)!important;
+  transition:.3s;
+}
+.navbar.scrolled{box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.nav-link{font-weight:500;position:relative}
+.nav-link::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:-4px;
+  width:0;height:2px;
+  background:#0072ff;
+  transition:.3s;
+}
+.nav-link:hover::after{width:100%}
+
+/* ================= HERO ================= */
+#hero{
+  height:100vh;
+  /* background:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') */
+  background:url('4.jpeg')
+  center/cover fixed;
+}
+#hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at top left,rgba(0,198,255,.5),transparent 40%),
+  linear-gradient(to right,rgba(0,0,0,.75),rgba(0,0,0,.3));
+}
+.hero-box{
+  position:absolute;
+  bottom:70px;
+  left:60px;
+  color:#fff;
+  max-width:480px;
+  padding:35px;
+  animation:floatGlow 6s ease-in-out infinite;
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title{
+  text-align:center;
+  font-size:34px;
+  font-weight:700;
+  margin-bottom:60px;
+  color:#0b3c5d;
+}
+.section-title::after{
+  content:'';
+  width:90px;height:4px;
+  background:linear-gradient(90deg,#00c6ff,#0072ff);
+  position:absolute;
+  left:50%;
+  bottom:-12px;
+  transform:translateX(-50%);
+}
+
+/* ================= COURSES ================= */
+#courses{
+  background:
+  radial-gradient(circle at right,rgba(0,198,255,.18),transparent 40%),
+  url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f')
+  center/cover fixed;
+}
+.course-card{
+  border-radius:18px;
+  overflow:hidden;
+  transition:.4s;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+  position:relative;
+}
+.course-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:translateX(-100%);
+  transition:.6s;
+}
+.course-card:hover::after{transform:translateX(100%)}
+.course-card:hover{transform:translateY(-10px)}
+.course-card img{height:260px;width:100%;object-fit:cover}
+.bottom-bar{
+  background:linear-gradient(135deg,#0072ff,#00c6ff);
+  color:#fff;
+  text-align:center;
+  padding:12px;
+  font-weight:600;
+}
+/* ================= ABOUT US ================= */
+#about-us-section{
+  background:
+  radial-gradient(circle at top left,rgba(0,198,255,.15),transparent 40%),
+  url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f')
+  center/cover fixed;
+}
+
+.event-card{
+  transition:.4s;
+}
+.event-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+/* ================= Director Msg ================= */
+
+/* SECTION BACKGROUND IMAGE WITH LIGHT EFFECT */
+.glossy-bg{
+  position: relative;
+  background:
+    linear-gradient(to right, rgba(255,255,255,0.88), rgba(255,255,255,0.78)),
+    url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f')
+    center/cover no-repeat;
+}
+
+/* GLASS CONTAINER (already used in other sections) */
+.glass{
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+/* IMAGE GLOW */
+.director-img{
+  max-width: 260px;
+  transition: .4s;
+}
+.director-img:hover{
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px rgba(0,150,255,.35);
+}
+
+/* ================= Chairman princ Msg ================= */
+/* SECTION BACKGROUND IMAGE WITH LIGHT EFFECT */
+.glossy-bg {
+  position: relative;
+  background:
+    linear-gradient(to right, rgba(255,255,255,0.88), rgba(255,255,255,0.78)),
+    url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b') center/cover no-repeat;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* GLASS EFFECT CONTAINER */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+/* IMAGE GLOW ON HOVER */
+.card-img-glow {
+  max-width: 160px;
+  transition: .4s;
+}
+.card-img-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px rgba(0,150,255,.35);
+}
+
+/* CARD TEXT ALIGN & RESPONSIVE */
+.card h5 {
+  margin-bottom: 0.5rem;
+}
+.card p, .card small {
+  margin-bottom: 0.25rem;
+}
+
+/* SECTION BACKGROUND IMAGE WITH LIGHT EFFECT */
+.glossy-bg {
+  background:
+    linear-gradient(to right, rgba(255,255,255,0.85), rgba(255,255,255,0.75)),
+    url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b') center/cover no-repeat;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* GLASS EFFECT FOR CARDS */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.glass:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,.25);
+}
+
+/* ICON CIRCLE */
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 15px auto;
+  font-size: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.icon-circle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+/* CARD TEXT */
+.card h4 {
+  margin-bottom: 0.75rem;
+}
+.card p {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+
+
+/* ================= STATS ================= */
+#stats{
+  background:
+  radial-gradient(circle at bottom left,rgba(0,198,255,.4),transparent 45%),
+  url('https://images.unsplash.com/photo-1523240795612-9a054b0db644')
+  center/cover fixed;
+  color:#fff;
+}
+#stats::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.65);
+}
+#stats .container{position:relative;z-index:2}
+#stats i{
+  font-size:64px;
+  color:#00c6ff;
+  text-shadow:0 0 30px rgba(0,198,255,1);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:
+  radial-gradient(circle at top right,rgba(0,198,255,.3),transparent 40%),
+  linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.9)),
+  url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f')
+  center/cover;
+  color:#ccc;
+}
+
+/* IMAGE GLOW */
+img{transition:.4s}
+img:hover{
+  transform:scale(1.05);
+  filter:drop-shadow(0 10px 25px rgba(0,198,255,.35));
+}
+
+ /* Quick Links / Footer Section */
+    .quick-links {
+      background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+                  url('https://source.unsplash.com/1600x900/?college,education') center/cover no-repeat;
+      color:#ccc;
+      padding-top: 50px; /* Adjusted padding */
+      padding-bottom: 20px; /* Space for copyright */
+    }
+    .quick-links h5 {
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+    }
+    .quick-links h5::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background-color: #ffc107; /* Warning color for underline */
+      bottom: -5px;
+      left: 0;
+      border-radius: 2px;
+    }
+    .quick-links ul li a {
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+    .quick-links ul li a:hover {
+      color: #fff;
+      transform: translateX(5px);
+    }
+    .quick-links ul li a::before {
+      content: '\203A'; /* Right arrow character */
+      margin-right: 8px;
+      color: #ffc107;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+    .quick-links ul li a:hover::before {
+      transform: translateX(3px);
+    }
+    .quick-links p i {
+      color: #ffc107 !important;
+    }
+    .map-container {
+      border: 2px solid #ffc107;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Footer copyright within quick-links */
+    .quick-links .footer-copyright {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color:#999;
+      font-size: 0.9rem;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header >
+<div class="top-bar py-2">
+<div class="container d-flex justify-content-between">
+<div><i class="bi bi-telephone"></i> 94223 53902 | <i class="bi bi-envelope"></i> imrjamner11@gmail.com</div>
+<div>
+<i class="bi bi-facebook me-2"></i>
+<i class="bi bi-twitter me-2"></i>
+<i class="bi bi-linkedin"></i>
+</div>
+</div>
+</div>
+
+<!-- ===== TOP HEADER ===== -->
+<header class="bg-white shadow-sm py-2">
+  <div class="container d-flex align-items-left">
+    
+    <!-- Logo -->
+    <img src="Images/nmulogo.jpg" alt="NMU Logo" height="80" class="me-3">
+    <img src="Images/imrlogo.png" alt="IMR Logo" height="80" class="me-3">
+
+    <!-- College Name -->
+    <div>
+      <h6 class="mb-0 text-dark">
+        PDUSPM Mandal’s
+      </h6>
+      <h4 class="mb-0 fw-bold text-primary">
+        Institute of Management & Research
+      </h4>
+      
+      <small class="text-muted">
+        Affiliated to KBC North Maharashtra University, Jalgaon
+      </small>
+    </div>
+
+  </div>
+</header>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light border-top shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav mx-auto fw-semibold">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <!-- ABOUT -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            About
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">About PDUSP Mandal</a></li>
+            <li><a class="dropdown-item" href="#">About College</a></li>
+            <li><a class="dropdown-item" href="#">Mission & Vision</a></li>
+          </ul>
+        </li>
+
+        
+
+        <!-- ADMINISTRATION -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Administration
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Organizational Structure</a></li>
+            <li><a class="dropdown-item" href="#">Management</a></li>
+            <li><a class="dropdown-item" href="#">College Development</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Principal</a></li>
+            <li><a class="dropdown-item" href="#">Office Staff</a></li>
+          </ul>
+        </li>
+
+        <!-- libraray -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="lib.html">
+            Library
+          </a>
+          
+         </li>
+
+        <!-- STUDENT CORNER -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Student Corner
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="download.html">Downloads</a></li>
+            <li><a class="dropdown-item" href="#">Syllabus</a></li>
+            <li><a class="dropdown-item" href="#">Time Table</a></li>
+            <li><a class="dropdown-item" href="#">Result</a></li>
+            <li><a class="dropdown-item" href="#">Grievance Cell</a></li>
+          </ul>
+        </li>
+
+        <!-- AICTE -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            AICTE <span class="badge bg-danger">New</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="aicte/loa.pdf">LOA</a></li>
+            <li><a class="dropdown-item" href="aicte/eoa.pdf">EOA</a></li>
+          </ul>
+        </li>
+
+        <!-- AFFILIATION -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Affiliation <span class="badge bg-danger">New</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="affiliation/IMR.pdf">University</a></li>
+          </ul>
+        </li>
+
+        <!-- FEES -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Fees
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="affiliation/BCA.pdf">BCA</a></li>
+            <li><a class="dropdown-item" href="affiliation/BBA.pdf">BBA</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">NIRF</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#contact-section">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</header>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-box glass" data-aos="fade-up">
+<h3>Welcome to IMR College</h3>
+<p>Where knowledge meets leadership, innovation & excellence.</p>
+</div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="py-5">
+<div class="container">
+<h2 class="section-title">Our Popular Courses</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="course-card">
+<img src="bca.png">
+<div class="bottom-bar">BCA</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="course-card">
+<img src="bba.png">
+<div class="bottom-bar">BBA</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="course-card">
+<img src="bbm.png">
+<div class="bottom-bar">BBM</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= WELCOME + EVENTS ================= -->
+<section id="about-us-section" class="py-5">
+  <div class="container glass p-4">
+    <div class="row g-4 align-items-start">
+
+      <!-- MANAGEMENT CAROUSEL -->
+      <div class="col-md-3 text-center">
+        <h4 class="mb-3 text-success" data-aos="fade-right">Management</h4>
+
+        <div id="imageCarousel" class="carousel slide carousel-fade rounded overflow-hidden shadow"
+             data-bs-ride="carousel" data-bs-interval="2500"
+             style="height:300px;width:100%;">
+          <div class="carousel-inner h-100">
+
+            <div class="carousel-item active h-100">
+              <img src="Images/GM.jpg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1 ">
+                <h6 style="color: red;">Hon. Girish Mahajan</h6>
+              </div>
+            </div>
+
+            <div class="carousel-item h-100">
+              <img src="Images/DP.jpeg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1">
+                <h6 style="color: red;">Hon. Dipak Patil</h6>
+              </div>
+            </div>
+
+            <div class="carousel-item h-100">
+              <img src="Images/KM.jpg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1">
+                <h6 style="color: red;">Hon. Kadu Mali</h6>
+              </div>
+            </div>
+
+            <div class="carousel-item h-100">
+              <img src="Images/SM.jpg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1">
+                <h6 style="color: red;">Hon. Sadhana Mahajan</h6>
+              </div>
+            </div>
+
+            <div class="carousel-item h-100">
+              <img src="Images/JK.jpg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1">
+                <h6 style="color: red;">Hon. J. Chavhan</h6>
+              </div>
+            </div>
+
+            <div class="carousel-item h-100">
+              <img src="Images/SS.jpg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1">
+                <h6 style="color: red;">Hon. Shivaji Sonar</h6>
+              </div>
+            </div>
+
+            <div class="carousel-item h-100">
+              <img src="Images/AC.jpg" class="d-block w-100 h-100" style="object-fit:cover">
+              <div class="carousel-caption glass p-1">
+                <h6 style="color: red;">Hon. Arvind Chaudhari</h6>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- WELCOME CONTENT -->
+      <div class="col-md-6">
+        <h4 class="mb-3 text-primary" data-aos="fade-right">Welcome to IMR College</h4>
+
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-5" data-aos="fade-right">
+            <div class="ratio ratio-16x9 rounded overflow-hidden shadow">
+              <iframe src="https://www.youtube.com/embed/K39h0ySQEVQ"
+                      title="IMR College Video" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="col-md-7 d-flex flex-column glass p-3" data-aos="fade-up">
+            <p class="flex-grow-1">
+              IMR College is one of the premier institutions dedicated to academic excellence,
+              innovation, and holistic student development. Our programs prepare students
+              for leadership in business, management, and technology.
+            </p>
+            <a href="#" class="fw-bold text-primary">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPCOMING EVENTS -->
+      <div class="col-md-3 upcoming-events">
+        <h4 class="mb-3 text-warning" data-aos="fade-left">Upcoming Events</h4>
+
+        <div class="event-card glass p-3 mb-3" data-aos="fade-left">
+          <div class="d-flex align-items-center">
+            <div class="me-3 text-center">
+              <div class="bg-primary text-white rounded p-2">
+                <h5 class="mb-0">02</h5>
+                <small>Oct</small>
+              </div>
+            </div>
+            <div>
+              <h6 class="mb-1">Gandhi Jayanti</h6>
+              <small>
+                <i class="bi bi-geo-alt-fill text-danger"></i> Auditorium Hall<br>
+                <i class="bi bi-clock-fill text-warning"></i> 10:00 AM
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card glass p-3 mb-3" data-aos="fade-left" data-aos-delay="200">
+          <div class="d-flex align-items-center">
+            <div class="me-3 text-center">
+              <div class="bg-success text-white rounded p-2">
+                <h5 class="mb-0">05</h5>
+                <small>Oct</small>
+              </div>
+            </div>
+            <div>
+              <h6 class="mb-1">Guest Lecture on AI</h6>
+              <small>
+                <i class="bi bi-geo-alt-fill text-danger"></i> Seminar Room<br>
+                <i class="bi bi-clock-fill text-warning"></i> 2:00 PM
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card glass p-3" data-aos="fade-left" data-aos-delay="400">
+          <div class="d-flex align-items-center">
+            <div class="me-3 text-center">
+              <div class="bg-info text-white rounded p-2">
+                <h5 class="mb-0">10</h5>
+                <small>Oct</small>
+              </div>
+            </div>
+            <div>
+              <h6 class="mb-1">Cultural Fest</h6>
+              <small>
+                <i class="bi bi-geo-alt-fill text-danger"></i> Open Grounds<br>
+                <i class="bi bi-clock-fill text-warning"></i> 5:00 PM
+              </small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CHAIRMAN MESSAGE ================= -->
+<section id="director-message-section" class="py-5 glossy-bg">
+  <div class="container glass p-4">
+    <div class="row align-items-center g-4">
+
+      <!-- IMAGE -->
+      <div class="col-md-4 text-center" data-aos="fade-right">
+        <img src="Images/GM.jpg"
+             alt="Hon. Girish Mahajan"
+             class="img-fluid rounded shadow director-img">
+
+        <h5 class="mt-3 fw-bold text-dark">Hon. Girish Mahajan</h5>
+        <p class="text-muted mb-0">Chairman, IMR College</p>
+      </div>
+
+      <!-- MESSAGE -->
+      <div class="col-md-8" data-aos="fade-left">
+        <h4 class="mb-3 text-success">Chairman’s Message</h4>
+
+        <p>
+          At IMR College, we believe in nurturing young minds with knowledge,
+          skills, and values that prepare them for leadership roles in a dynamic world.
+          Our mission is to foster creativity, innovation, and integrity in education
+          while guiding students to achieve their fullest potential.
+        </p>
+
+        <blockquote class="blockquote glass p-3 mt-3 border-start border-4 border-success">
+          <p class="mb-0 fst-italic">
+            “Education is not just about learning facts, but about training minds
+            to think critically and act responsibly for society.”
+          </p>
+        </blockquote>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= LEADERSHIP SECTION ================= -->
+<section id="leadership-section" class="py-5 glossy-bg">
+  <div class="container">
+    <h2 class="text-center mb-5 text-primary" data-aos="fade-down" data-aos-duration="1000">Leadership Messages</h2>
+    <div class="row g-4">
+
+      <!-- Chief Director -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-duration="1000">
+        <div class="card shadow-lg glass text-center p-4 h-100">
+          <img src="Images/SS.jpg" 
+               alt="Chief Director" 
+               class="img-fluid rounded-circle mb-3 card-img-fixed">
+          <h5 class="text-warning">Chief Director</h5>
+          <p class="fw-bold mb-0">Adv. Shivaji Sonar</p>
+          <small class="text-muted">Director, PDUSPM's</small>
+          <p class="mt-3">
+            Guiding the college with vision, dedication, and integrity to build a strong foundation for students' future.
+          </p>
+        </div>
+      </div>
+
+      <!-- Secretary -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="card shadow-lg glass text-center p-4 h-100">
+          <img src="Images/DP.jpeg" 
+               alt="Secretary" 
+               class="img-fluid rounded-circle mb-3 card-img-fixed">
+          <h5 class="text-primary">Secretary</h5>
+          <p class="fw-bold mb-0">Mr. Dipak Patil</p>
+          <small class="text-muted">Secretary, IMR College</small>
+          <p class="mt-3">
+            Blending tradition with innovation to create a supportive learning environment that nurtures excellence and inclusivity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Principal -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+        <div class="card shadow-lg glass text-center p-4 h-100">
+          <img src="Images/KP.jpg" 
+               alt="Principal" 
+               class="img-fluid rounded-circle mb-3 card-img-fixed">
+          <h5 class="text-success">Principal</h5>
+          <p class="fw-bold mb-0">Prin. Dr. Kishor Patil</p>
+          <small class="text-muted">Principal, IMR College</small>
+          <p class="mt-3">
+            Building a community of lifelong learners with holistic education, creativity, and innovation.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PRINCIPLES SECTION ================= -->
+<section id="principles-section" class="py-5 glossy-bg">
+  <div class="container">
+    <h2 class="text-center mb-5 text-primary" data-aos="fade-down" data-aos-duration="800">Our Guiding Principles</h2>
+    <div class="row g-4">
+
+      <!-- Mission -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+        <div class="card shadow-lg glass text-center p-4 h-100">
+          <div class="mb-3 icon-circle bg-primary text-white">
+            <i class="bi bi-bullseye" style="font-size: 2rem;"></i>
+          </div>
+          <h4 class="text-primary">Our Mission</h4>
+          <p class="mt-3">
+            Delivering quality education in management and technology with a learner-focused approach that values excellence, innovation, and ethics. Developing skilled, confident professionals ready to impact society positively.
+          </p>
+        </div>
+      </div>
+
+      <!-- Vision -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+        <div class="card shadow-lg glass text-center p-4 h-100">
+          <div class="mb-3 icon-circle bg-success text-white">
+            <i class="bi bi-eye" style="font-size: 2rem;"></i>
+          </div>
+          <h4 class="text-success">Our Vision</h4>
+          <p class="mt-3">
+            To be a leading institution recognized for academic excellence, innovation, and the development of future-ready professionals. Fostering creativity, leadership, and lifelong learning in a connected, inclusive world.
+          </p>
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500" data-aos-duration="1000">
+        <div class="card shadow-lg glass text-center p-4 h-100">
+          <div class="mb-3 icon-circle bg-warning text-white">
+            <i class="bi bi-star" style="font-size: 2rem;"></i>
+          </div>
+          <h4 class="text-warning">Our Core Values</h4>
+          <p class="mt-3">
+            Promoting excellence, honesty, and inclusion in a supportive learning environment. Encouraging innovation, teamwork, and responsible citizenship to prepare students for a dynamic world.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- STATS -->
+<section id="stats" class="py-5 text-center">
+<div class="container">
+<div class="row">
+<div class="col-md-4"><i class="bi bi-people-fill"></i><h2>550+</h2><p>Students</p></div>
+<div class="col-md-4"><i class="bi bi-book-fill"></i><h2>3+</h2><p>Courses</p></div>
+<div class="col-md-4"><i class="bi bi-person-badge-fill"></i><h2>12+</h2><p>Faculty</p></div>
+</div>
+</div>
+</section>
+
+<!-- Quick Links / Footer Section -->
+<section id="contact-section" class="quick-links py-5">
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- Column 1 -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">About Us</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Admissions</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Departments</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Library</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block">Gallery</a></li>
+        </ul>
+      </div>
+      
+      <!-- Column 2 -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Academics</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Courses</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Faculty</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Research</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block mb-2">Alumni</a></li>
+          <li><a href="#" class="text-decoration-none text-light d-block">Placements</a></li>
+        </ul>
+      </div>
+      
+      <!-- Column 3 - Contact Info -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Contact Us</h5>
+        <p class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> IMR College, Jamner, Maharashtra</p>
+        <p class="mb-2"><i class="bi bi-telephone-fill me-2"></i> +91 94223 53902</p>
+        <p class="mb-0"><i class="bi bi-envelope-fill me-2"></i> imrjamner11@gmail.com</p>
+      </div>
+      
+      <!-- Column 4 - Google Map -->
+      <div class="col-md-3">
+        <h5 class="mb-3">Find Us</h5>
+        <div class="map-container" style="height:180px; border-radius:8px; overflow:hidden;">
+          <iframe 
+            src="https://www.google.com/maps?q=20.809475602201022,75.77180239026025&hl=es;z=14&output=embed" 
+            width="100%" 
+            height="180" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer Copyright (merged) -->
+    <div class="text-center footer-copyright">
+      <p>© 2024 IMR College. All rights reserved.</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({once:true});
+window.addEventListener('scroll',()=>{
+document.querySelector('.navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+</script>
+
+</body>
+</html>
